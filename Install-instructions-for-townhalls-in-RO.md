@@ -70,6 +70,14 @@ Update your `repo_url` in `config/deploy.rb` if it is not set already
 set :repo_url, 'https://github.com/code4romania/consul.git'
 ```
 
+Make sure when you set your local ssh config you also set the remote ip on the hosts in the ssh config
+```
+Host host-alias-here remote-ip-here
+    HostName remote-ip-here
+    User deploy
+    IdentityFile ~/.ssh/your_key_name
+```
+
 Run the deploy with 
 ```
 cap production deploy branch=main
