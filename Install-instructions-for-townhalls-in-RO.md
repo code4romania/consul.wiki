@@ -36,11 +36,41 @@ Then proceed with the usual CONSUL install instructions
 Generate a key pair on you machine
 `ssh-keygen -t rsa -b 4096 -C "your_email@example.com"` and set the public key in authorized_hosts on the remote machine (root user).
 If your ssh key is named something different than _id_rsa_ modify the following file: _group_vars/all_ lines 26-27
-
+```
 `ssh_public_key_path: "~/.ssh/your_key_name.pub"`
 `ansible_ssh_private_key_file: "~/.ssh/your_key_name"`
-
+```
 
 Afterwards, run ansible playbook
 `ansible-playbook -v consul.yml -i hosts`
 
+## Deploy with Capistrano
+Clone code4 consul repo
+```
+`git clone https://github.com/code4romania/consul.git`
+```
+
+Create a `config/deploy-secrets.yml` file
+```
+`cp config/deploy-secrets.yml.example config/deploy-secrets.yml`
+```
+
+Update `config/deploy-secrets.yml` with the remote server info
+```
+production:
+  deploy_to: "/home/deploy/consul"
+  ssh_port: "22"
+  server1: remote-server-ip
+  server2: xxx.xxx.xxx.xxx
+  user: "deploy"
+```
+
+Update your `repo_url` in `config/deploy.rb` if it is not set already 
+```
+set :repo_url, 'https://github.com/code4romania/consul.git'
+```
+
+Run the deploy with 
+```
+cap production deploy branch=main
+```
