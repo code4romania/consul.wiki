@@ -40,6 +40,7 @@ If your ssh key is named something different than _id_rsa_ modify the following 
 `ssh_public_key_path: "~/.ssh/your_key_name.pub"`
 `ansible_ssh_private_key_file: "~/.ssh/your_key_name"`
 
-# run ansible playbook
-ansible-playbook -v consul.yml -i hosts
+
+Afterwards, run ansible playbook
+`ansible-playbook -v consul.yml -i hosts`
 
