@@ -18,7 +18,7 @@ Then install dependencies (python 3 and acl package). Installing acl package wil
 On your local machine 
 `git clone https://github.com/consul/installer.git`
 
-You will need to modify version of CONSUL that is being installed. This is because the code4 consul repo is based on an older consul version that the latest on. 
+You will need to modify version of CONSUL that is being installed. This is because the code4 consul repo is based on an older consul version that the latest one. 
 
 `nano roles/folder_structure/tasks/main.yml`
 
