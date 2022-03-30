@@ -70,7 +70,7 @@ Update your `repo_url` in `config/deploy.rb` if it is not set already
 set :repo_url, 'https://github.com/code4romania/consul.git'
 ```
 
-Make sure when you set your local ssh config you also set the remote ip on the hosts in the ssh config
+Make sure when you set your local ssh config you also set the remote ip on the hosts in the ssh config. Otherwise you will get an authorization failed error when running the `cap deploy` command.
 ```
 Host host-alias-here remote-ip-here
     HostName remote-ip-here
