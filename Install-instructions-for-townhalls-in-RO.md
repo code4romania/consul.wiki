@@ -1,0 +1,45 @@
+You will need an ubuntu instance with root access in order to run ansible
+
+On the remote server: 
+
+`ssh root@remote-server-ip-address`
+
+`sudo apt-get update`
+
+Then install dependencies (python 3 and acl package). Installing acl package will prevent ansible error "Failed to set permissions on the temporary files Ansible needs to create when becoming an unprivileged user (rc: 1, err: chmod: invalid mode: ‘A+user:postgres:rx:allow’\nTry 'chmod --help' for more information.\n}"
+
+`sudo apt install python3.8`
+
+`sudo apt-get install -y acl`
+
+
+## Running CONSUL installer for the Code4Romania repo
+
+On your local machine 
+`git clone https://github.com/consul/installer.git`
+
+You will need to modify version of CONSUL that is being installed. This is because the code4 consul repo is based on an older consul version that the latest on. 
+
+`nano roles/folder_structure/tasks/main.yml`
+
+Modify line 25 from
+` shell: "git archive 1.4.1 | /usr/bin/env tar -x -f - -C {{ first_release_dir }}" `
+to the version of CONSUL your branch is based on; in this case, 
+` shell: "git archive 07d331582b6404 | /usr/bin/env tar -x -f - -C {{ first_release_dir }}"`
+
+
+Then proceed with the usual CONSUL install instructions
+
+`cp hosts.example hosts` and replace remote-server-ip-address with the remote server ip, keep other settings the same
+
+
+Generate a key pair on you machine
+`ssh-keygen -t rsa -b 4096 -C "your_email@example.com"` and set the public key in authorized_hosts on the remote machine (root user).
+If your ssh key is named something different than _id_rsa_ modify the following file: _group_vars/all_ lines 26-27
+
+`ssh_public_key_path: "~/.ssh/your_key_name.pub"`
+`ansible_ssh_private_key_file: "~/.ssh/your_key_name"`
+
+# run ansible playbook
+ansible-playbook -v consul.yml -i hosts
+
