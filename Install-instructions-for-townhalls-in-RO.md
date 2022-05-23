@@ -1,26 +1,29 @@
 You will need an Ubuntu instance with root access in order to run ansible. Current installations were done on Ubuntu 20.04 LTS.
 
 On the remote server: 
-
-`ssh root@remote-server-ip-address`
-
-`sudo apt-get update`
-
+```
+ssh root@remote-server-ip-address
+sudo apt-get update
+```
 Then install dependencies (python 3 and acl package). Installing acl package will prevent ansible error "Failed to set permissions on the temporary files Ansible needs to create when becoming an unprivileged user (rc: 1, err: chmod: invalid mode: ‘A+user:postgres:rx:allow’\nTry 'chmod --help' for more information.\n}"
 
-`sudo apt install python3.8`
-
-`sudo apt-get install -y acl`
-
+```
+sudo apt install python3.8
+sudo apt-get install -y acl
+```
 
 ## Running CONSUL installer for the Code4Romania repo
 
 On your local machine 
-`git clone https://github.com/consul/installer.git`
+```
+git clone https://github.com/consul/installer.git
+```
 
 You will need to modify version of CONSUL that is being installed. This is because the code4 consul repo is based on an older consul version that the latest one. 
 
-`nano roles/folder_structure/tasks/main.yml`
+```
+nano roles/folder_structure/tasks/main.yml
+```
 
 Modify line 25 from
 ` shell: "git archive 1.4.1 | /usr/bin/env tar -x -f - -C {{ first_release_dir }}" `
