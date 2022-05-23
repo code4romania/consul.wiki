@@ -1,4 +1,4 @@
-You will need an ubuntu instance with root access in order to run ansible
+You will need an Ubuntu instance with root access in order to run ansible. Current installations were done on Ubuntu 20.04 LTS.
 
 On the remote server: 
 
