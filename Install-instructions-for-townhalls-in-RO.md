@@ -31,7 +31,7 @@ to the version of CONSUL your branch is based on; in this case,
 ` shell: "git archive 07d331582b6404 | /usr/bin/env tar -x -f - -C {{ first_release_dir }}"`
 
 
-Then proceed with the usual CONSUL install instructions
+Then proceed with the usual CONSUL install instructions as follows:
 
 `cp hosts.example hosts` and replace remote-server-ip-address with the remote server ip, keep other settings the same
 
