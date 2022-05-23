@@ -89,3 +89,60 @@ cap production deploy branch=main
 ```
 
 To deploy to an existing consul installation just follow the instructions in the [Deploy with Capistrano section](https://github.com/code4romania/consul/wiki/Install-instructions-for-townhalls-in-RO). It is not necessary to re-run the consul installer again for an existing installation.
+
+## Generate certificate
+Use certbot to generate a certificate. Before generating make sure to add the DNS records for the domain you will be setting. You will also need to temporarily stop nginx so that certbot can bind to port 80. 
+```
+sudo apt install certbot
+sudo systemctl stop nginx
+sudo certbot certonly --standalone --debug -d your.domain.here
+```
+
+After the certificate is generated edit the `/etc/nginx/sites-enabled/default` file with the following contents
+```
+upstream app {
+  server unix:/home/deploy/consul/shared/tmp/sockets/puma.sock fail_timeout=0;
+}
+
+server { listen 80 default_server; listen [::]:80 default_server;
+  root /home/deploy/consul/current/public;
+
+  server_name your.domain.here;
+
+  client_max_body_size 32M;
+
+  location ^~ /assets/ {
+    gzip_static on;
+    expires max;
+    add_header Cache-Control public;
+  }
+
+
+    listen [::]:443 ssl ipv6only=on;
+    listen 443 ssl;
+    ssl_certificate /etc/letsencrypt/live/your.domain.here/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/your.domain.here/privkey.pem;
+    #include /etc/letsencrypt/options-ssl-nginx.conf;
+    #ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem;
+
+    if ($ssl_protocol = "") {
+      rewrite ^   https://$server_name$request_uri? permanent;
+    }
+
+
+  try_files $uri/index.html $uri @app;
+  location @app {
+    proxy_set_header X-Forwarded-Proto $scheme;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header Host $http_host;
+    proxy_redirect off;
+    proxy_pass http://app;
+  }
+}
+```
+
+Afterwards, just restart nginx and check to see that the config is all ok.
+```
+sudo systemctl restart nginx
+sudo systemctl status nginx
+```
