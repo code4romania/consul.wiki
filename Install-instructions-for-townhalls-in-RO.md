@@ -52,12 +52,12 @@ ansible-playbook -v consul.yml -i hosts
 ## Deploy with Capistrano
 Clone code4 consul repo
 ```
-`git clone https://github.com/code4romania/consul.git`
+git clone https://github.com/code4romania/consul.git
 ```
 
 Create a `config/deploy-secrets.yml` file
 ```
-`cp config/deploy-secrets.yml.example config/deploy-secrets.yml`
+cp config/deploy-secrets.yml.example config/deploy-secrets.yml
 ```
 
 Update `config/deploy-secrets.yml` with the remote server info
