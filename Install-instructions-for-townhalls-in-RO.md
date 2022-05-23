@@ -148,4 +148,4 @@ sudo systemctl status nginx
 ```
 
 ## Setting SMTP settings
-SMTP configuration can be found and set in `/home/deploy/consul/shared/config/secrets.yml. 
+SMTP configuration can be found and set in `/home/deploy/consul/shared/config/secrets.yml`. 
