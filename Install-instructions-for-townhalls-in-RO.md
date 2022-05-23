@@ -45,7 +45,9 @@ If your ssh key is named something different than _id_rsa_ modify the following 
 ```
 
 Afterwards, run ansible playbook
-`ansible-playbook -v consul.yml -i hosts`
+```
+ansible-playbook -v consul.yml -i hosts
+```
 
 ## Deploy with Capistrano
 Clone code4 consul repo
