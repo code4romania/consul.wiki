@@ -87,3 +87,5 @@ Run the deploy with
 ```
 cap production deploy branch=main
 ```
+
+To deploy to an existing consul installation just follow the instructions in the [Deploy with Capistrano section](https://github.com/code4romania/consul/wiki/Install-instructions-for-townhalls-in-RO). It is not necessary to re-run the consul installer again for an existing installation.
