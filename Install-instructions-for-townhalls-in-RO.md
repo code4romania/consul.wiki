@@ -146,3 +146,6 @@ Afterwards, just restart nginx and check to see that the config is all ok.
 sudo systemctl restart nginx
 sudo systemctl status nginx
 ```
+
+## Setting SMTP settings
+SMTP configuration can be found and set in `/home/deploy/consul/shared/config/secrets.yml. 
